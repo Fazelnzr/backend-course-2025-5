@@ -1,0 +1,11 @@
+# Тестування GET (отримання з http.cat та кешування)
+curl -v -X GET http://localhost:3000/200 --output 200_test.jpg
+
+# Тестування PUT (завантаження своєї картинки в кеш)
+curl -v -X PUT --data-binary @"200_test.jpg" http://localhost:3000/201
+
+# Тестування DELETE (видалення з кешу)
+curl -v -X DELETE http://localhost:3000/201
+
+# Тестування невідомого методу (повинно повернути 405)
+curl -v -X POST http://localhost:3000/200
